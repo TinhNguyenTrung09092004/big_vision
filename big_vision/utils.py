@@ -1161,8 +1161,9 @@ def mixup(rng, *things, p, **more_things):
 
 def sync():
   """Syncs hosts and empties async computation queue."""
-  x = reshard(np.ones(jax.device_count()),
-              jax.sharding.PositionalSharding(jax.devices()))
+  mesh = jax.sharding.Mesh(jax.devices(), ("devices",))
+  x = reshard(np.ones(jax.device_count()), jax.sharding.NamedSharding(
+      mesh, jax.sharding.PartitionSpec("devices")))
   jax.jit(jnp.sum)(x).block_until_ready()
 
 
