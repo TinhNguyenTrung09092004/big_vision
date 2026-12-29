@@ -37,7 +37,7 @@ import ml_collections as mlc
 
 
 def _set_model(config, model):
-  """Load pre-trained models: vit or bit."""
+  """Load pre-trained ViT models."""
   # Reset the head to init (of zeros) when transferring.
   config.model_load = dict(dont_load=['head/kernel', 'head/bias'])
 
@@ -55,10 +55,6 @@ def _set_model(config, model):
     config.model_init = 'i1k-s16-300ep'
     config.model = dict(variant='S/16', pool_type='gap', posemb='sincos2d',
                         rep_size=True)
-  elif model == 'bit-m-r50x1':
-    config.model_name = 'bit_paper'
-    config.model_init = 'M'
-    config.model = dict(depth=50, width=1)
   else:
     raise ValueError(f'Unknown model: {model}, please define customized model.')
 

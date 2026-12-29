@@ -1,5 +1,10 @@
 # Big Vision
 
+> **Note:** this fork keeps only the ViT code. Other models and their configs,
+> trainers and evaluators were removed; see the
+> [original repository](https://github.com/google-research/big_vision) for them.
+> The paper list below is kept from the original README for attribution.
+
 This codebase is designed for training large-scale vision models using
 [Cloud TPU VMs](https://cloud.google.com/blog/products/compute/introducing-cloud-tpu-vms)
 or GPU machines. It is based on [Jax](https://github.com/jax-ml/jax)/[Flax](https://github.com/google/flax)
@@ -44,19 +49,16 @@ codebase:
 - [MLP-Mixer: An all-MLP Architecture for Vision](https://arxiv.org/abs/2105.01601), by
   Ilya Tolstikhin*, Neil Houlsby*, Alexander Kolesnikov*, Lucas Beyer*,
   Xiaohua Zhai, Thomas Unterthiner, Jessica Yung, Andreas Steiner,
-  Daniel Keysers, Jakob Uszkoreit, Mario Lucic, Alexey Dosovitskiy\
-  Resources: [config](big_vision/configs/mlp_mixer_i1k.py).
+  Daniel Keysers, Jakob Uszkoreit, Mario Lucic, Alexey Dosovitskiy
 - [Better plain ViT baselines for ImageNet-1k](https://arxiv.org/abs/2205.01580), by
   Lucas Beyer, Xiaohua Zhai, Alexander Kolesnikov\
   Resources: [config](big_vision/configs/vit_s16_i1k.py)
 - [UViM: A Unified Modeling Approach for Vision with Learned Guiding Codes](https://arxiv.org/abs/2205.10337), by
-  Alexander Kolesnikov^*, André Susano Pinto^*, Lucas Beyer*, Xiaohua Zhai*, Jeremiah Harmsen*, Neil Houlsby*\
-  Resources: [readme](big_vision/configs/proj/uvim/README.md), [configs](big_vision/configs/proj/uvim), [colabs](big_vision/configs/proj/uvim).
+  Alexander Kolesnikov^*, André Susano Pinto^*, Lucas Beyer*, Xiaohua Zhai*, Jeremiah Harmsen*, Neil Houlsby*
 - [FlexiViT: One Model for All Patch Sizes](https://arxiv.org/abs/2212.08013), by
   Lucas Beyer*, Pavel Izmailov*, Alexander Kolesnikov*, Mathilde Caron*, Simon
   Kornblith*, Xiaohua Zhai*, Matthias Minderer*, Michael Tschannen*, Ibrahim
-  Alabdulmohsin*, Filip Pavetic*\
-  Resources: [readme](big_vision/configs/proj/flexivit/README.md), [configs](big_vision/configs/proj/flexivit).
+  Alabdulmohsin*, Filip Pavetic*
 - [Dual PatchNorm](https://arxiv.org/abs/2302.01327), by Manoj Kumar, Mostafa Dehghani, Neil Houlsby.
 - [Getting ViT in Shape: Scaling Laws for Compute-Optimal Model Design](https://arxiv.org/abs/2305.13035), by
   Ibrahim Alabdulmohsin*, Xiaohua Zhai*, Alexander Kolesnikov, Lucas Beyer*.
@@ -65,54 +67,43 @@ codebase:
 - (partial) [Finite Scalar Quantization: VQ-VAE Made Simple](https://arxiv.org/abs/2309.15505), by
   Fabian Mentzer, David Minnen, Eirikur Agustsson, Michael Tschannen.
 - [GIVT: Generative Infinite-Vocabulary Transformers](https://arxiv.org/abs/2312.02116), by
-  Michael Tschannen, Cian Eastwood, Fabian Mentzer.\
-  Resources: [readme](big_vision/configs/proj/givt/README.md), [config](big_vision/configs/proj/givt/givt_imagenet2012.py), [colab](https://colab.research.google.com/github/google-research/big_vision/blob/main/big_vision/configs/proj/givt/givt_demo_colab.ipynb).
+  Michael Tschannen, Cian Eastwood, Fabian Mentzer.
 - [Unified Auto-Encoding with Masked Diffusion](https://arxiv.org/abs/2406.17688), by
   Philippe Hansen-Estruch, Sriram Vishwanath, Amy Zhang, Manan Tomar.
 - [Jet: A Modern Transformer-Based Normalizing Flow](https://arxiv.org/abs/2412.15129), by
-  Alexander Kolesnikov*, André Susano Pinto*, Michael Tschannen*, [configs](big_vision/configs/proj/jet)
+  Alexander Kolesnikov*, André Susano Pinto*, Michael Tschannen*.
 - [JetFormer: An autoregressive generative model of raw images and text](https://arxiv.org/abs/2411.19722), by
-  Michael Tschannen*, André Susano Pinto*, Alexander Kolesnikov*. [configs](big_vision/configs/proj/jetformer).
+  Michael Tschannen*, André Susano Pinto*, Alexander Kolesnikov*.
 
 
 ### Multimodal research
 
 - [LiT: Zero-Shot Transfer with Locked-image Text Tuning](https://arxiv.org/abs/2111.07991), by
   Xiaohua Zhai*, Xiao Wang*, Basil Mustafa*, Andreas Steiner*, Daniel Keysers,
-  Alexander Kolesnikov, and Lucas Beyer*\
-  Resources: [trainer](big_vision/trainers/proj/image_text/contrastive.py), [config](big_vision/configs/proj/image_text/lit_coco.py), [colab](https://colab.research.google.com/github/google-research/big_vision/blob/main/big_vision/configs/proj/image_text/lit.ipynb).
+  Alexander Kolesnikov, and Lucas Beyer*
 - [CLIPPO: Image-and-Language Understanding from Pixels Only](https://arxiv.org/abs/2212.08045), by
-  Michael Tschannen, Basil Mustafa, Neil Houlsby\
-  Resources: [readme](big_vision/configs/proj/clippo/README.md), [config](big_vision/configs/proj/clippo/train_clippo.py), [colab](https://colab.research.google.com/github/google-research/big_vision/blob/main/big_vision/configs/proj/clippo/clippo_colab.ipynb).
+  Michael Tschannen, Basil Mustafa, Neil Houlsby
 - [Sigmoid Loss for Language Image Pre-Training](https://arxiv.org/abs/2303.15343), by
-  Xiaohua Zhai*, Basil Mustafa, Alexander Kolesnikov, Lucas Beyer*\
-  Resources: [colab and models](https://colab.research.google.com/github/google-research/big_vision/blob/main/big_vision/configs/proj/image_text/SigLIP_demo.ipynb), code TODO.
+  Xiaohua Zhai*, Basil Mustafa, Alexander Kolesnikov, Lucas Beyer*
 - [A Study of Autoregressive Decoders for Multi-Tasking in Computer Vision](https://arxiv.org/abs/2303.17376), by
   Lucas Beyer*, Bo Wan*, Gagan Madan*, Filip Pavetic*, Andreas Steiner*, Alexander Kolesnikov, André Susano Pinto, Emanuele Bugliarello, Xiao Wang, Qihang Yu, Liang-Chieh Chen, Xiaohua Zhai*.
 - [Image Captioners Are Scalable Vision Learners Too](https://arxiv.org/abs/2306.07915), by
-  Michael Tschannen*, Manoj Kumar*, Andreas Steiner*, Xiaohua Zhai, Neil Houlsby, Lucas Beyer*.\
-  Resources: [readme](big_vision/configs/proj/cappa/README.md), [config](big_vision/configs/proj/cappa/pretrain.py), [model](big_vision/models/proj/cappa/cappa.py).
+  Michael Tschannen*, Manoj Kumar*, Andreas Steiner*, Xiaohua Zhai, Neil Houlsby, Lucas Beyer*.
 - [Three Towers: Flexible Contrastive Learning with Pretrained Image Models](https://arxiv.org/abs/2305.16999), by Jannik Kossen, Mark Collier, Basil Mustafa, Xiao Wang, Xiaohua Zhai, Lucas Beyer, Andreas Steiner, Jesse Berent, Rodolphe Jenatton, Efi Kokiopoulou.
 - (partial) [PaLI: A Jointly-Scaled Multilingual Language-Image Model](https://arxiv.org/abs/2209.06794), by Xi Chen, Xiao Wang, Soravit Changpinyo, *wow so many middle authors*, Anelia Angelova, Xiaohua Zhai, Neil Houlsby, Radu Soricut.
 - (partial) [PaLI-3 Vision Language Models: Smaller, Faster, Stronger](https://arxiv.org/abs/2310.09199), by Xi Chen, Xiao Wang, Lucas Beyer, Alexander Kolesnikov, Jialin Wu, Paul Voigtlaender, Basil Mustafa, Sebastian Goodman, Ibrahim Alabdulmohsin, Piotr Padlewski, Daniel Salz, Xi Xiong, Daniel Vlasic, Filip Pavetic, Keran Rong, Tianli Yu, Daniel Keysers, Xiaohua Zhai, Radu Soricut.
 - [LocCa](https://arxiv.org/abs/2403.19596), by
   Bo Wan, Michael Tschannen, Yongqin Xian, Filip Pavetic, Ibrahim Alabdulmohsin, Xiao Wang, André Susano Pinto, Andreas Steiner, Lucas Beyer, Xiaohua Zhai.
 - [PaliGemma](https://arxiv.org/abs/2407.07726),
-  [PaliGemma 2](https://arxiv.org/abs/2412.03555), by *wow many authors*.\
-- Resources: [readme](big_vision/configs/proj/paligemma/README.md),
-    [model](big_vision/models/proj/paligemma/paligemma.py),
-    [transfer configs](big_vision/configs/proj/paligemma/transfers),
-    [datasets](big_vision/datasets),
-    [CountBenchQA](big_vision/datasets/countbenchqa/data/countbench_paired_questions.json).
-- [SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features](https://arxiv.org/abs/2502.14786), by *wow many authors*.\
-  Resources: [readme (with checkpoints)](big_vision/configs/proj/image_text/README_siglip2.md), [colab](https://colab.research.google.com/github/google-research/big_vision/blob/main/big_vision/configs/proj/image_text/SigLIP2_demo.ipynb).
+  [PaliGemma 2](https://arxiv.org/abs/2412.03555), by *wow many authors*.
+- [SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features](https://arxiv.org/abs/2502.14786), by *wow many authors*.
 
 ### Training
 
 - [Knowledge distillation: A good teacher is patient and consistent](https://arxiv.org/abs/2106.05237), by
   Lucas Beyer*, Xiaohua Zhai*, Amélie Royer*, Larisa Markeeva*, Rohan Anil,
   and Alexander Kolesnikov*\
-  Resources: [README](big_vision/configs/proj/distill/README.md), [trainer](big_vision/trainers/proj/distill/distill.py), [colab](https://colab.research.google.com/drive/1nMykzUzsfQ_uAxfj3k35DYsATnG_knPl?usp=sharing).
+  Resources: [trainer](big_vision/trainers/proj/distill/distill.py), [colab](https://colab.research.google.com/drive/1nMykzUzsfQ_uAxfj3k35DYsATnG_knPl?usp=sharing).
 - [Sharpness-Aware Minimization for Efficiently Improving Generalization](https://arxiv.org/abs/2010.01412), by
   Pierre Foret, Ariel Kleiner, Hossein Mobahi, Behnam Neyshabur
 - [Surrogate Gap Minimization Improves Sharpness-Aware Training](https://arxiv.org/abs/2203.08065), by Juntang Zhuang, Boqing Gong, Liangzhe Yuan, Yin Cui, Hartwig Adam, Nicha Dvornek, Sekhar Tatikonda, James Duncan and Ting Liu \
@@ -178,11 +169,8 @@ The first release contains the core part of pre-training, transferring, and
 evaluating classification models at scale on Cloud TPU VMs.
 
 We have since added the following key features and projects:
-- Contrastive Image-Text model training and evaluation as in LiT and CLIP.
 - Patient and consistent distillation.
 - Scaling ViT.
-- MLP-Mixer.
-- UViM.
 
 Features and projects we plan to release in the near future, in no particular
 order:
@@ -287,12 +275,6 @@ model on ImageNet data, one should run the following command:
 python3 -m big_vision.train --config big_vision/configs/vit_s16_i1k.py --workdir workdirs/`date '+%m-%d_%H%M'`
 ```
 
-or to train MLP-Mixer-B/16, run (note the `gpu8` config param that reduces the default batch size and epoch count):
-
-```
-python3 -m big_vision.train --config big_vision/configs/mlp_mixer_i1k.py:gpu8 --workdir workdirs/`date '+%m-%d_%H%M'`
-```
-
 # Cloud TPU VM setup
 
 ## Create TPU VMs
@@ -379,7 +361,7 @@ e.g. `imagenet2012` ([prepare the TFDS dataset](https://www.tensorflow.org/datas
 run the following command line.
 
 ```
-gcloud compute tpus tpu-vm ssh $NAME --zone=$ZONE --worker=all --command "TFDS_DATA_DIR=gs://$GS_BUCKET_NAME/tensorflow_datasets bash big_vision/run_tpu.sh big_vision.train --config big_vision/configs/bit_i1k.py  --workdir gs://$GS_BUCKET_NAME/big_vision/workdir/`date '+%m-%d_%H%M'`"
+gcloud compute tpus tpu-vm ssh $NAME --zone=$ZONE --worker=all --command "TFDS_DATA_DIR=gs://$GS_BUCKET_NAME/tensorflow_datasets bash big_vision/run_tpu.sh big_vision.train --config big_vision/configs/vit_s16_i1k.py --workdir gs://$GS_BUCKET_NAME/big_vision/workdir/`date '+%m-%d_%H%M'`"
 ```
 
 ## FSDP training.
@@ -391,16 +373,6 @@ For example, to run FSDP finetuning of a pretrained ViT-L model, run the followi
 ```
 gcloud compute tpus tpu-vm ssh $NAME --zone=$ZONE --worker=all --command "TFDS_DATA_DIR=gs://$GS_BUCKET_NAME/tensorflow_datasets bash big_vision/run_tpu.sh big_vision.train --config big_vision/configs/transfer.py:model=vit-i21k-augreg-l/16,dataset=oxford_iiit_pet,crop=resmall_crop,fsdp=True,batch_size=256 --workdir gs://$GS_BUCKET_NAME/big_vision/workdir/`date '+%m-%d_%H%M'` --config.lr=0.03"
 ```
-
-## Image-text training with SigLIP.
-
-A minimal example that uses public `coco` captions data:
-
-```
-gcloud compute tpus tpu-vm ssh $NAME --zone=$ZONE --worker=all --command "TFDS_DATA_DIR=gs://$GS_BUCKET_NAME/tensorflow_datasets bash big_vision/run_tpu.sh big_vision.trainers.proj.image_text.siglip --config big_vision/configs/proj/image_text/siglip_lit_coco.py --workdir gs://$GS_BUCKET_NAME/big_vision/`date '+%Y-%m-%d_%H%M'`"
-```
-
-
 
 ## Sometimes useful gcloud commands
 
@@ -470,13 +442,8 @@ core code and configs are expected to work at head.
 
 | Project    | Commit                                                                                        |
 |------------|-----------------------------------------------------------------------------------------------|
-| UViM       | https://github.com/google-research/big_vision/commit/21bd6ebe253f070f584d8b777ad76f4abce51bef |
-| image_text | https://github.com/google-research/big_vision/commit/8921d5141504390a8a4f7b2dacb3b3c042237290 |
 | distill    | https://github.com/google-research/big_vision/commit/2f3f493af048dbfd97555ff6060f31a0e686f17f |
 | GSAM       | WIP                                                                                           |
-| CLIPPO     | https://github.com/google-research/big_vision/commit/fd2d3bd2efc9d89ea959f16cd2f58ae8a495cd44 |
-| CapPa      | https://github.com/google-research/big_vision/commit/7ace659452dee4b68547575352c022a2eef587a5 |
-| GIVT       | https://github.com/google-research/big_vision/commit/0cb70881dd33b3343b769347dc19793c4994b8cb |
 
 # Citing the codebase
 
