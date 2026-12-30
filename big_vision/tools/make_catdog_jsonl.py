@@ -1,23 +1,3 @@
-"""Turns a folder with one sub-folder per class into train/val/test .jsonl files.
-
-The expected layout is that of the Kaggle dog-and-cat dataset:
-
-    PetImages/Cat/0.jpg
-    PetImages/Dog/0.jpg
-
-Every image is decoded once with the same TF op as used in training, and the
-ones which fail (empty or corrupted) are left out and listed in bad_files.txt.
-
-Each output line looks like {"image": "Cat/0.jpg", "label": 0}, which can be read
-with the `bv:jsonl` data source.
-
-Example, using 20% of the data:
-
-python3 -m big_vision.tools.make_catdog_jsonl \
-    --data_dir /kaggle/input/.../PetImages --out_dir /kaggle/working/catdog \
-    --percent 20
-"""
-
 import json
 from multiprocessing.pool import ThreadPool
 import os
@@ -41,12 +21,11 @@ flags.DEFINE_float("test_percent", 10.0, "Percentage of used data for test.",
                    lower_bound=0.0, upper_bound=100.0)
 flags.DEFINE_integer("seed", 0, "Seed for selecting and splitting the data.")
 
-CLASSES = ("Cat", "Dog")  # The index in here is the label.
+CLASSES = ("Cat", "Dog")
 EXTENSIONS = (".jpg", ".jpeg", ".png")
 
 
 def is_readable(path):
-  """Whether the image can be decoded by the `decode` preprocessing op."""
   try:
     image = tf.io.decode_image(
         tf.io.read_file(path), channels=3, expand_animations=False)
@@ -56,8 +35,7 @@ def is_readable(path):
 
 
 def split_class(names, rng):
-  """Selects `percent` of the names and splits them into train/val/test."""
-  names = sorted(names)  # Folder listing order is arbitrary.
+  names = sorted(names)
   rng.shuffle(names)
   names = names[:round(len(names) * FLAGS.percent / 100)]
   n_val = round(len(names) * FLAGS.val_percent / 100)
@@ -74,7 +52,7 @@ def main(argv):
   if FLAGS.val_percent + FLAGS.test_percent >= 100:
     raise ValueError("val_percent + test_percent must be below 100.")
 
-  tf.config.set_visible_devices([], "GPU")  # Leave the GPUs alone.
+  tf.config.set_visible_devices([], "GPU")
 
   rng = random.Random(FLAGS.seed)
   splits = {"train": [], "val": [], "test": []}
@@ -91,7 +69,6 @@ def main(argv):
     print(f"{cls} (label {label}): {len(names)} images, "
           f"{len(names) - len(good)} unreadable")
 
-    # Split each class separately, such that all splits are equally balanced.
     for split, selected in split_class(good, rng).items():
       splits[split] += [{"image": n, "label": label} for n in selected]
 
